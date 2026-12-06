@@ -3,164 +3,367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAJU ❤️ DIBA | Our Story</title>
+
+<title>RAJU ❤️ DIBA | Our Untold Story</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:#100910;color:#fff;
- font-family:Georgia,serif;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header{
- min-height:95vh;display:flex;
- flex-direction:column;align-items:center;
- justify-content:center;text-align:center;
- padding:25px;
- background:radial-gradient(circle at top,#64223d,#190d1b 65%,#09070b);
+
+html {
+  scroll-behavior: smooth;
 }
-.heart{font-size:65px;color:#ff527d;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-h1{font-size:clamp(42px,9vw,75px);color:#ffc1d2;margin:22px 0}
-header p{color:#e7c4d0;font-style:italic;font-size:19px}
-nav{
- position:sticky;top:0;background:#190e19;
- padding:17px 8px;text-align:center;z-index:5;
- border-bottom:1px solid #54243b;
+
+body {
+  background: #100910;
+  color: white;
+  font-family: Georgia, serif;
 }
-nav a{color:#ffc0d2;text-decoration:none;margin:0 10px;font-size:14px}
-section{max-width:850px;margin:auto;padding:75px 22px;text-align:center}
-h2{color:#ff9db9;font-size:30px;margin-bottom:25px}
-p{color:#e6d5de;font-size:17px;line-height:2}
-.card{
- background:linear-gradient(140deg,#291426,#160e19);
- border:1px solid #63334c;border-radius:18px;
- padding:30px;margin:18px 0;
+
+header {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background: radial-gradient(circle at top, #782d4b, #190d1b 65%, #09070b);
 }
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.photo{
- min-height:160px;border-radius:15px;
- background:linear-gradient(140deg,#59213c,#241326);
- display:flex;align-items:center;justify-content:center;
- color:#ffd0dd;padding:15px;
+
+.heart {
+  font-size: 75px;
+  color: #ff527d;
+  animation: pulse 1.5s infinite;
 }
-button{
- background:#a72c57;color:white;border:0;
- padding:13px 25px;border-radius:25px;
- cursor:pointer;font-size:16px;margin-top:25px;
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
 }
-button:hover{background:#d34c78}
-.letter{display:none;text-align:left}
-footer{text-align:center;padding:35px;color:#cda7b8;border-top:1px solid #442238}
-@media(max-width:500px){
- .gallery{grid-template-columns:1fr}
- nav a{margin:0 5px;font-size:12px}
+
+h1 {
+  font-size: clamp(42px, 9vw, 75px);
+  color: #ffc1d2;
+  margin: 22px 0;
+}
+
+header p {
+  color: #f0cfdb;
+  font-size: 18px;
+  font-style: italic;
+}
+
+button {
+  background: #a72c57;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+button:hover {
+  background: #d34c78;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: #190e19;
+  padding: 18px 5px;
+  text-align: center;
+  z-index: 10;
+  border-bottom: 1px solid #54243b;
+}
+
+nav a {
+  color: #ffc0d2;
+  text-decoration: none;
+  margin: 0 9px;
+  font-size: 15px;
+}
+
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #ff9db9;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+p {
+  color: #e6d5de;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.card {
+  background: linear-gradient(140deg, #291426, #160e19);
+  border: 1px solid #63334c;
+  border-radius: 18px;
+  padding: 25px;
+  margin: 18px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid #63334c;
+  cursor: pointer;
+  transition: transform .3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+}
+
+.photo-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.photo-view img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.photo-view button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+}
+
+.letter {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #cda7b8;
+  border-top: 1px solid #442238;
+}
+
+@media(max-width: 550px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+  }
+
+  nav a {
+    margin: 0 5px;
+    font-size: 13px;
+  }
+
+  section {
+    padding: 50px 18px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="heart">♥️</div>
- <h1>RAJU & DIBA</h1>
- <p>Some memories live forever in our hearts...</p>
- <button onclick="document.getElementById('story').scrollIntoView()">Explore Our Story</button>
+  <div class="heart">♥️</div>
+  <h1>RAJU & DIBA</h1>
+  <p>Some memories live forever in our hearts...</p>
+  <button onclick="document.getElementById('story').scrollIntoView()">
+    Explore Our Story ❤️
+  </button>
 </header>
 
 <nav>
- <a href="#story">Story</a>
- <a href="#memories">Memories</a>
- <a href="#letter">Letter</a>
- <a href="#words">Words</a>
+  <a href="#story">Story</a>
+  <a href="#memories">Memories</a>
+  <a href="#letter">Letter</a>
+  <a href="#words">Words</a>
 </nav>
 
 <section id="story">
- <h2>♥️ Our Untold Story ♥️</h2>
- <div class="card">
-  <p>
-   কিছু মানুষ জীবনে আসে, যাদের সঙ্গে
-   জড়িয়ে যায় অসংখ্য গল্প।
-   ছোট ছোট মুহূর্তগুলো একসময়
-   অনেক বড় স্মৃতি হয়ে যায়।
-   <br><br>
-   আমাদের গল্পেও আছে হাসি, স্বপ্ন,
-   অভিমান আর অনেক না বলা কথা।
-   সময় বদলায়, জীবন এগিয়ে যায়,
-   কিন্তু সুন্দর স্মৃতিগুলো হৃদয়ে থেকে যায়।
-  </p>
- </div>
+  <h2>❤️ Our Untold Story ❤️</h2>
+
+  <div class="card">
+    <p>
+      কিছু মানুষ জীবনে আসে, যাদের সঙ্গে
+      জড়িয়ে যায় অসংখ্য গল্প।
+
+      ছোট ছোট মুহূর্তগুলো একসময়
+      অনেক বড় স্মৃতি হয়ে যায়।
+
+      <br><br>
+
+      আমাদের গল্পেও আছে হাসি, স্বপ্ন,
+      অভিমান আর অনেক না বলা কথা।
+
+      সময় বদলায়, জীবন এগিয়ে যায়,
+      কিন্তু সুন্দর স্মৃতিগুলো হৃদয়ে থেকে যায়।
+    </p>
+  </div>
 </section>
 
 <section id="memories">
- <h2>🌹 Beautiful Memories</h2>
- <p>Some moments are too special to forget.</p>
- <div class="gallery">
-  <img src="IMG_20261027_143358.jpg"
-alt="Our Memory"
-style="width:100%;height:300px;object-fit:cover;border-radius:15px;">
- </div>
- <p style="margin-top:20px;font-size:14px"> 
-  <img src="1795364741695.jpg"
-   <img src="2.jpg" alt="Memory 2">
-  
-alt="Our Memory"
-style="width:100%;height:300px;object-fit:cover;border-radius:15px;">
-  
- </p>
+  <h2>🌹 Beautiful Memories</h2>
+  <p>Some moments are too special to forget.</p>
+
+  <div class="gallery">
+
+    <img src="IMG_20261027_143358.jpg"
+    alt="Memory 1" onclick="showPhoto(this)">
+
+    <img src="2.jpg"
+    alt="Memory 2" onclick="showPhoto(this)">
+
+    <img src="3.jpeg"
+    alt="Memory 3" onclick="showPhoto(this)">
+
+    <img src="4.jpeg"
+    alt="Memory 4" onclick="showPhoto(this)">
+
+    <img src="5.jpeg"
+    alt="Memory 5" onclick="showPhoto(this)">
+
+    <img src="6.jpeg"
+    alt="Memory 6" onclick="showPhoto(this)">
+
+    <img src="7.jpeg"
+    alt="Memory 7" onclick="showPhoto(this)">
+
+  </div>
+
+  <p style="margin-top:20px;font-size:14px">
+    Every picture has a story of its own. ❤️
+  </p>
 </section>
 
+<div class="photo-view" id="photoView"
+onclick="closePhoto()">
+  <button onclick="closePhoto()">✕</button>
+  <img id="largePhoto" src="" alt="Memory">
+</div>
+
 <section id="letter">
- <h2>💌 A Letter For Diba</h2>
- <div class="card">
-  <p>প্রিয় দিবা,</p>
-  <br>
-  <p>
-   জানো, কিছু অনুভূতি ভাষায় প্রকাশ করা কঠিন।
-   তোমার সঙ্গে কাটানো সুন্দর মুহূর্তগুলো
-   আমার জীবনের স্মৃতির অংশ হয়ে থাকবে।
-   <br><br>
-   হয়তো সময়ের সঙ্গে অনেক কিছু বদলে যাবে,
-   কিন্তু জীবনের সুন্দর অধ্যায়গুলোকে
-   সম্মান করতে চাই।
-   <br><br>
-   তোমার জন্য রইল অনেক শুভকামনা।
-  </p>
-  <br>
-  <p style="text-align:right;color:#ff9db9">
-   — তোমার, Raju ❤️
-  </p>
- </div>
- <button onclick="document.querySelector('.letter').style.display='block';this.style.display='none'">
-  Read A Special Message ♥️
- </button>
- <div class="card letter">
-  <h2>একটু মনের কথা</h2>
-  <p>
-   সব গল্পের শেষ একরকম হয় না।
-   কিছু গল্প আমাদের অনেক কিছু শেখায়।
-   নিজের যত্ন নিও, ভালো থেকো।
-  </p>
- </div>
+  <h2>💌 A Letter For Diba</h2>
+
+  <div class="card">
+    <p>প্রিয় দিবা,</p>
+    <br>
+
+    <p>
+      জানো, কিছু অনুভূতি ভাষায় প্রকাশ করা কঠিন।
+
+      তোমার সঙ্গে কাটানো সুন্দর মুহূর্তগুলো
+      আমার জীবনের স্মৃতির অংশ হয়ে থাকবে।
+
+      <br><br>
+
+      হয়তো সময়ের সঙ্গে অনেক কিছু বদলে যাবে,
+      কিন্তু জীবনের সুন্দর অধ্যায়গুলোকে
+      সম্মান করতে চাই।
+
+      <br><br>
+
+      তোমার জন্য রইল অনেক শুভকামনা।
+    </p>
+
+    <br>
+
+    <p style="text-align:right;color:#ff9db9">
+      — তোমার, Raju ❤️
+    </p>
+  </div>
+
+  <button onclick="openLetter()">
+    Read A Special Message ❤️
+  </button>
+
+  <div class="card letter" id="specialLetter">
+    <h2>একটু মনের কথা</h2>
+    <p>
+      সব গল্পের শেষ একরকম হয় না।
+
+      কিছু গল্প আমাদের অনেক কিছু শেখায়।
+
+      নিজের যত্ন নিও, ভালো থেকো।
+
+      তোমার জীবনে সবসময় সুখ আর শান্তি থাকুক।
+    </p>
+  </div>
 </section>
 
 <section id="words">
- <h2>🌙 Some Unsaid Words</h2>
- <div class="card">
-  <p>
-   ভালোবাসা মানে শুধু কাউকে পাওয়া নয়।
-   কখনো কারও ভালো চাওয়াও ভালোবাসার
-   একটি সুন্দর প্রকাশ।
-   <br><br>
-   জীবনের প্রতিটি স্মৃতি থাকুক
-   সম্মান আর মমতায়।
-  </p>
- </div>
+  <h2>🌙 Some Unsaid Words</h2>
+
+  <div class="card">
+    <p>
+      ভালোবাসা মানে শুধু কাউকে পাওয়া নয়।
+
+      কখনো কারও ভালো চাওয়াও ভালোবাসার
+      একটি সুন্দর প্রকাশ।
+
+      <br><br>
+
+      জীবনের প্রতিটি স্মৃতি থাকুক
+      সম্মান আর মমতায়।
+    </p>
+  </div>
 </section>
 
 <footer>
- <div style="font-size:30px;color:#ff527d">♥️</div>
- <p>RAJU ❤️ DIBA</p>
- <p style="font-size:13px">A story written in memories.</p>
+  <div style="font-size:35px;color:#ff527d">♥️</div>
+  <p>RAJU ❤️ DIBA</p>
+  <p style="font-size:13px">
+    A story written in memories.
+  </p>
 </footer>
 
+<script>
+function showPhoto(img) {
+  document.getElementById("largePhoto").src = img.src;
+  document.getElementById("photoView").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("photoView").style.display = "none";
+}
+
+function openLetter() {
+  document.getElementById("specialLetter").style.display = "block";
+}
+</script>
+
 </body>
-</html>
+</html
