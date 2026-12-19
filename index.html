@@ -1,465 +1,248 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>RAJU ❤️ DIBA | Our Untold Story</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #100910;
-  color: white;
-  font-family: Georgia, serif;
-}
-
-header {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-  background: radial-gradient(circle at top, #782d4b, #190d1b 65%, #09070b);
-}
-
-.heart {
-  font-size: 75px;
-  color: #ff527d;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  50% { transform: scale(1.15); }
-}
-
-h1 {
-  font-size: clamp(42px, 9vw, 75px);
-  color: #ffc1d2;
-  margin: 22px 0;
-}
-
-header p {
-  color: #f0cfdb;
-  font-size: 18px;
-  font-style: italic;
-}
-
-button {
-  background: #a72c57;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-size: 16px;
-  margin-top: 25px;
-}
-
-button:hover {
-  background: #d34c78;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  background: #190e19;
-  padding: 18px 5px;
-  text-align: center;
-  z-index: 10;
-  border-bottom: 1px solid #54243b;
-}
-
-nav a {
-  color: #ffc0d2;
-  text-decoration: none;
-  margin: 0 9px;
-  font-size: 15px;
-}
-
-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 65px 20px;
-  text-align: center;
-}
-
-h2 {
-  color: #ff9db9;
-  font-size: 30px;
-  margin-bottom: 25px;
-}
-
-p {
-  color: #e6d5de;
-  font-size: 17px;
-  line-height: 2;
-}
-
-.card {
-  background: linear-gradient(140deg, #291426, #160e19);
-  border: 1px solid #63334c;
-  border-radius: 18px;
-  padding: 25px;
-  margin: 18px 0;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 25px;
-}
-
-.gallery img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 15px;
-  border: 1px solid #63334c;
-  cursor: pointer;
-  transition: transform .3s;
-}
-
-.gallery img:hover {
-  transform: scale(1.03);
-}
-
-.photo-view {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.95);
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-}
-
-.photo-view img {
-  max-width: 100%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-.photo-view button {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  font-size: 25px;
-}
-
-.letter {
-  display: none;
-}
-
-footer {
-  text-align: center;
-  padding: 35px;
-  color: #cda7b8;
-  border-top: 1px solid #442238;
-}
-
-@media(max-width: 550px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery img {
-    height: auto;
-    max-height: 450px;
-    object-fit: contain;
-  }
-
-  nav a {
-    margin: 0 5px;
-    font-size: 13px;
-  }
-
-  section {
-    padding: 50px 18px;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For SADIA</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #25347a 0%, #0d1333 68%, #06091a 100%);
+    }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #replayBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 10;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 22, 58, 0.65);
+      color: #eef2ff;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    #replayBtn.show { opacity: 1; }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div class="heart">♥️</div>
-  <h1>RAJU & DIBA</h1>
-  <p>Some memories live forever in our hearts...</p>
-  <button onclick="document.getElementById('story').scrollIntoView()">
-    Explore Our Story ❤️
-  </button>
-</header>
-
-<nav>
-  <a href="#story">Story</a>
-  <a href="#memories">Memories</a>
-  <a href="#letter">Letter</a>
-  <a href="#words">Words</a>
-</nav>
-
-<section id="story">
-  <h2>❤️ Our Untold Story ❤️</h2>
-
-  <div class="card">
-    <p>
-     ১৪ এপ্রিল ২০১৯ — আমাদের গল্পের শুরু
-
-কিছু গল্পের শুরুটা হয় খুব সাধারণভাবে, কিন্তু সময়ের সঙ্গে সেই গল্পই জীবনের সবচেয়ে সুন্দর এবং গুরুত্বপূর্ণ অধ্যায় হয়ে ওঠে। আমাদের গল্পটাও ঠিক তেমনই। আমি MD IQBAL HOSEN RAJU, আর আমার জীবনের সবচেয়ে বিশেষ মানুষ SHANJIDA AKTER DIBA। আমাদের গল্পের শুরু ১৪ এপ্রিল ২০১৯। হয়তো সেদিন আমরা কেউই বুঝতে পারিনি, এই একটি দিন আমাদের জীবনের সঙ্গে এত গভীরভাবে জড়িয়ে যাবে। বুঝতে পারিনি, একজন মানুষ একদিন আরেকজন মানুষের অভ্যাস, অনুভূতি, স্বপ্ন আর পুরো পৃথিবীর একটা বড় অংশ হয়ে উঠতে পারে।
-
-সেদিন থেকে শুরু হয়েছিল আমাদের পথচলা। প্রথমে হয়তো একটু একটু করে কথা বলা, একে অপরকে জানা, ছোট ছোট বিষয় নিয়ে হাসাহাসি, অপেক্ষা করা, অভিমান করা—এভাবেই ধীরে ধীরে আমাদের সম্পর্কটা গভীর হতে থাকে। সময়ের সঙ্গে আমরা একে অপরের জীবনের এমন একটা জায়গায় পৌঁছে যাই, যেখান থেকে একজনকে ছাড়া অন্যজনের দিনগুলো কল্পনা করাও কঠিন হয়ে পড়ে।
-
-🌸 আমাদের প্রথম দেখা — ৮ জুলাই ২০২৩
-
-আমাদের সম্পর্কের সবচেয়ে স্মরণীয় দিনগুলোর মধ্যে একটি হলো ৮ জুলাই ২০২৩। দিনটা আমার জীবনের এমন একটা দিন, যেটা হয়তো কোনো দিন ভুলতে পারব না।
-
-সেদিন প্রথমবারের মতো আমরা দুজন সামনাসামনি ডেটে যাওয়ার পরিকল্পনা করি। আমি ছিলাম কুমিল্লায়, আর দিবার বাসা ঢাকায়। শুধু তার সঙ্গে একটু সময় কাটাব বলে কুমিল্লা থেকে ঢাকায় চলে এসেছিলাম।
-
-মনের মধ্যে তখন কত রকম অনুভূতি! একদিকে অনেক আনন্দ, অন্যদিকে প্রথমবার সামনাসামনি দেখা করার উত্তেজনা। কখন দেখা হবে, কেমন লাগবে, সামনে দাঁড়িয়ে কী বলব—এমন হাজারো চিন্তা মাথায় ঘুরছিল।
-
-আমি ঢাকায় এসে ইডেন মহিলা কলেজের সামনে অপেক্ষা করতে থাকি। দিবার বাসা থেকে আসতে একটু সময় লাগছিল। আর আমি সেখানে দাঁড়িয়ে অপেক্ষা করছিলাম আমার জীবনের সবচেয়ে প্রিয় মানুষটার জন্য।
-
-সময় তখন যেন খুব ধীরে কাটছিল। বারবার রাস্তার দিকে তাকাচ্ছিলাম। মনে হচ্ছিল, কখন আসবে সে! অবশেষে দিবার আসার সেই মুহূর্তটাও চলে এলো।
-
-সত্যি বলতে, কিছু মুহূর্ত থাকে যেগুলো ছবি দিয়ে ধরে রাখা যায়, কিন্তু অনুভূতি দিয়ে বোঝানো যায় না। সেদিনের সেই অপেক্ষা, প্রথম দেখা, প্রথম একসঙ্গে বাইরে বের হওয়া—সবকিছু আজও আমার স্মৃতিতে ভীষণ জীবন্ত।
-
-❤️ রিকশায় দুজনের প্রথম ঘোরাঘুরি
-
-এরপর আমরা দুজন একটা রিকশায় উঠলাম। ঢাকার ব্যস্ত রাস্তার মধ্যে পাশাপাশি বসে আমাদের সেই প্রথম ঘোরাঘুরি শুরু হলো।
-
-গন্তব্য ছিল ধানমন্ডি। রিকশায় পাশাপাশি বসে কত কথা, কত হাসি, কত ছোট ছোট মুহূর্ত! হয়তো খুব দামি কোনো আয়োজন ছিল না, কিন্তু আমার কাছে সেই সময়টুকু ছিল পৃথিবীর সবচেয়ে সুন্দর সময়গুলোর একটি।
-
-আমরা ধানমন্ডিতে Pinewood নামের একটা রেস্টুরেন্টে যাই। সেখানে একসঙ্গে সময় কাটাই। পাশাপাশি বসে খাবার খাওয়া, গল্প করা, একে অপরকে কাছ থেকে দেখা—সবকিছুই ছিল অন্যরকম অনুভূতির।
-
-সেদিন বুঝেছিলাম, ভালোবাসার জন্য সবসময় বড় কোনো আয়োজনের প্রয়োজন হয় না। প্রিয় মানুষটা পাশে থাকলেই সাধারণ একটা জায়গাও অসাধারণ হয়ে ওঠে।
-
-তারপর আমরা যাই ধানমন্ডি লেকে। লেকের পরিবেশ, চারপাশের সৌন্দর্য, বিকেলের সময় আর পাশে আমার প্রিয় মানুষ—সব মিলিয়ে দিনটা যেন অন্যরকম সুন্দর হয়ে উঠেছিল।
-
-আমরা অনেকক্ষণ ঘুরেছিলাম। কত কথা বলেছিলাম, কত স্মৃতি তৈরি হয়েছিল, হয়তো সবকিছু এখন আর মনে নেই। কিন্তু সেই দিনের অনুভূতিটা আজও মনে আছে।
-
-বিকেল গড়িয়ে যখন সময় হয়ে এলো, তখন দিবার বাসার কাছাকাছি গিয়ে তাকে বিদায় জানিয়ে আবার কুমিল্লার পথে রওনা হলাম।
-
-ফিরে আসার সময় হয়তো শরীরটা কুমিল্লার দিকে যাচ্ছিল, কিন্তু মনটা পড়ে ছিল ঢাকায়। বারবার সেদিনের কথাগুলো মনে পড়ছিল। মনে হচ্ছিল, দিনটা যদি আরেকটু বড় হতো! যদি আরও কিছুক্ষণ তার পাশে থাকতে পারতাম!
-
-সেদিনের সেই প্রথম ডেট আমার জীবনের এমন একটা স্মৃতি, যেটা যত বছরই পার হয়ে যাক, কখনো পুরোনো হবে না।
-
-🏙️ কুমিল্লা থেকে ঢাকায় — দূরত্ব কমে আসার গল্প
-
-এরপর সময় নিজের গতিতে এগিয়ে যেতে থাকে। আমার HSC পরীক্ষা শেষ হয়। জীবনের একটা নতুন অধ্যায় শুরু হয়। এরপর আমি ঢাকায় শিফট করি।
-
-আর তখন থেকেই আমাদের দেখা হওয়ার সুযোগ আরও বেড়ে যায়।
-
-আগে যেখানে কুমিল্লা থেকে ঢাকায় আসতে হতো শুধু একটু দেখা করার জন্য, সেখানে এখন আমরা একই শহরে। শুরু হয় আমাদের নিয়মিত দেখা করা।
-
-কখনো ধানমন্ডি, কখনো লেক, কখনো রাস্তার পাশে হাঁটাহাঁটি, কখনো কোনো রেস্টুরেন্টে বসে সময় কাটানো। ঢাকার কত জায়গায় যে আমরা একসঙ্গে ঘুরেছি, তার হিসাব হয়তো আমাদের কাছেও নেই।
-
-মাঝে মাঝে মনে হয়, ঢাকার এমন কোনো জায়গা বাকি আছে কি, যেখানে আমরা একসঙ্গে যাইনি?
-
-কত বিকেল, কত সন্ধ্যা, কত ব্যস্ত দিনের মধ্যে চুরি করে নেওয়া কিছু সময়—সবকিছুই আমাদের সম্পর্কের গল্পে আলাদা আলাদা স্মৃতি হয়ে জমা হয়েছে।
-
-কখনো হয়তো কোনো বিশেষ পরিকল্পনা ছাড়াই দেখা হয়েছে। শুধু একটু দেখা করব, কিছুক্ষণ পাশাপাশি থাকব, তারপর যার যার গন্তব্যে ফিরে যাব।
-
-কিন্তু সেই অল্প সময়গুলোই ছিল আমাদের কাছে অনেক বড় পাওয়া।
-
-🥀 আমাদের হাসি, অভিমান আর ঝগড়ার দিনগুলো
-
-আমাদের গল্পটা শুধু সুন্দর সুন্দর মুহূর্ত দিয়ে তৈরি নয়। এখানে অনেক অভিমান আছে, রাগ আছে, ভুল বোঝাবুঝি আছে, মন খারাপের দিন আছে।
-
-কখনো ছোট একটা বিষয় নিয়ে ঝগড়া হয়েছে। কখনো হয়তো দুজনের কেউ একজন রাগ করে কথা বলা বন্ধ করে দিয়েছি। কখনো মনে হয়েছে, কেউ কাউকে বুঝতে পারছি না।
-
-আবার এমন দিনও এসেছে, যখন একে অপরকে ছাড়া কিছুই ভালো লাগেনি।
-
-কখনো দিবার ওপর রাগ করেছি, কখনো দিবার রাগ ভাঙানোর চেষ্টা করেছি। কখনো আমি ভুল করেছি, কখনো হয়তো সেও করেছে। কিন্তু এই সবকিছুর মাঝেও আমাদের জীবনের এতগুলো বছরের স্মৃতি তৈরি হয়েছে।
-
-কারণ ভালোবাসা মানে শুধু ভালো সময়ে পাশে থাকা নয়। ভালোবাসা মানে খারাপ সময়েও একে অপরের অনুভূতিগুলোকে গুরুত্ব দেওয়া, ভুলগুলো বুঝতে চেষ্টা করা এবং সম্পর্কটাকে সুন্দর রাখার চেষ্টা করা।
-
-আমাদের প্রতিটি ঝগড়ার পেছনেও ছিল কিছু না বলা কথা, প্রতিটি অভিমানের পেছনেও ছিল কিছু প্রত্যাশা।
-
-💌 ৯ বছরের হাজারো স্মৃতি
-
-১৪ এপ্রিল ২০১৯ থেকে শুরু করে আজ পর্যন্ত আমাদের গল্পে কত পরিবর্তন এসেছে!
-
-আগের সেই দিনগুলো আর আজকের দিনগুলো এক নয়। আমরা বড় হয়েছি, জীবনের অনেক কিছু বুঝতে শিখেছি। সময়ের সঙ্গে আমাদের চিন্তাভাবনা বদলেছে, অভ্যাস বদলেছে, পরিস্থিতি বদলেছে।
-
-কিন্তু কিছু স্মৃতি কখনো বদলায় না।
-
-ইডেন মহিলা কলেজের সামনে আমার সেই অপেক্ষা, কুমিল্লা থেকে ঢাকায় আসার উত্তেজনা, প্রথমবার একসঙ্গে রিকশায় ওঠা, Pinewood Restaurant, ধানমন্ডি লেকের সেই সময়, বিকেলে দিবার বাসার কাছ থেকে বিদায় নিয়ে আবার কুমিল্লায় ফিরে যাওয়া—এই স্মৃতিগুলো আমার জীবনের খুব যত্নে রাখা কিছু মুহূর্ত।
-
-তারপর ঢাকায় চলে আসা, নিয়মিত দেখা করা, একসঙ্গে অসংখ্য জায়গায় ঘুরে বেড়ানো, একসঙ্গে হাসা, গল্প করা—সবকিছু মিলিয়ে আমাদের ভালোবাসার একটা নিজস্ব পৃথিবী তৈরি হয়েছে।
-
-হয়তো আমাদের কাছে এমন অনেক ছবি নেই, যেগুলো দিয়ে প্রতিটি মুহূর্তকে ধরে রাখা সম্ভব হয়েছে। কিন্তু আমাদের মনে এমন অনেক স্মৃতি আছে, যেগুলো কোনো ছবির চেয়েও বেশি সুন্দর।
-
-❤️ Diba, তোমাকে কিছু কথা বলতে চাই...
-
-দিবা, জানো, ১৪ এপ্রিল ২০১৯-এ যখন আমাদের সম্পর্ক শুরু হয়েছিল, তখন আমি জানতাম না তুমি একদিন আমার জীবনের এতটা অংশ হয়ে যাবে।
-
-আজ এতগুলো বছর পর যখন পেছনে ফিরে তাকাই, তখন বুঝতে পারি, তোমাকে ঘিরে আমার জীবনের কতটা সময়, কতটা অনুভূতি আর কতটা স্বপ্ন জমা হয়ে আছে।
-
-তোমার সঙ্গে কাটানো প্রতিটি সুন্দর মুহূর্ত আমার কাছে বিশেষ। তোমার সঙ্গে কাটানো সাধারণ দিনগুলোও আমার কাছে অসাধারণ স্মৃতি।
-
-আমি জানি, আমি সবসময় নিখুঁত ছিলাম না। হয়তো অনেক সময় তোমাকে কষ্ট দিয়েছি, তোমার কথা বুঝতে পারিনি, তোমার প্রত্যাশা পূরণ করতে পারিনি। তুমিও হয়তো কখনো আমার কিছু কথা বা আচরণে কষ্ট পেয়েছ।
-
-কিন্তু আমি চাই, আমরা দুজন দুজনকে আরও ভালোভাবে বুঝতে শিখি। একে অপরের ভুলগুলো শুধরে দিয়ে, অভিমানগুলো দূর করে, ভালোবাসা আর সম্মান নিয়ে সামনে এগিয়ে যাই।
-
-আমি চাই, ভবিষ্যতে যখন আমাদের জীবনের এই দিনগুলোর কথা মনে পড়বে, তখন যেন আমরা হাসতে হাসতে বলতে পারি—দেখো, কত পথ পেরিয়ে এসেছি আমরা!
-
-আমি চাই, আমাদের গল্পে আরও অনেক নতুন অধ্যায় যুক্ত হোক। আরও অনেক জায়গায় ঘোরা হোক, আরও অনেক ছবি তোলা হোক, আরও অনেক সুন্দর দিন কাটুক।
-
-আর কোনো একদিন আমরা দুজন পাশাপাশি বসে আমাদের পুরোনো ছবিগুলো দেখব। ইডেনের সেই অপেক্ষা, প্রথম ডেট, Pinewood, ধানমন্ডি লেক—সব স্মৃতি মনে করে আবারও হাসব।
-
-♾️ আমাদের গল্পের শেষ নয়, নতুন অধ্যায়
-
-৯ বছর মানে ১০৮ মাস, প্রায় ৩২৮৭ দিনের একটি দীর্ঘ পথচলা। এই সময়ের প্রতিটি দিন হয়তো একরকম ছিল না। কিন্তু প্রতিটি সময়ের সঙ্গে আমাদের গল্পের কোনো না কোনো স্মৃতি জড়িয়ে আছে।
-
-আমি জানি না ভবিষ্যৎ আমাদের জন্য কী লিখে রেখেছে। তবে আমি চাই, আমাদের ভবিষ্যৎটা হোক আরও সুন্দর, আরও পরিপূর্ণ।
-
-আমি চাই, আজকের এই ভালোবাসা একদিন আমাদের জীবনের সবচেয়ে সুন্দর বাস্তবতায় পরিণত হোক।
-
-কুমিল্লা থেকে ঢাকায় আসার সেই দিনটা যেমন আমার কাছে বিশেষ ছিল, তেমনি একদিন জীবনের সব ব্যস্ততা পেরিয়ে তোমার সঙ্গে এক ছাদের নিচে থাকার স্বপ্নটাও আমার কাছে বিশেষ।
-
-আমাদের গল্পটা কোনো সিনেমার মতো নিখুঁত নয়। এখানে ভুল আছে, অভিমান আছে, দূরত্ব আছে, অপেক্ষা আছে। কিন্তু এই গল্পটা আমাদের। আর এটাই একে এতটা মূল্যবান করে তুলেছে।
-
-১৪ এপ্রিল ২০১৯ — যেদিন শুরু হয়েছিল আমাদের গল্প।
-
-৮ জুলাই ২০২৩ — যেদিন প্রথমবার একসঙ্গে বাইরে ঘুরতে গিয়েছিলাম।
-
-আর এর মাঝখানে ও পরের প্রতিটি দিন—যেখানে জমে আছে আমাদের হাজারো অনুভূতি, ভালোবাসা আর স্মৃতি।
-
-শেষে শুধু একটা কথাই বলতে চাই...
-
-SHANJIDA AKTER DIBA, তুমি শুধু আমার ভালোবাসার মানুষ নও, তুমি আমার জীবনের দীর্ঘ ৯ বছরের গল্পের সবচেয়ে গুরুত্বপূর্ণ একটি অংশ।
-
-আমি চাই না আমাদের গল্পটা শুধু অতীতের স্মৃতি হয়ে থাকুক। আমি চাই, এই গল্পের আরও অনেক পৃষ্ঠা লেখা হোক। যেখানে থাকবে আমাদের একসঙ্গে পথচলা, একে অপরের পাশে থাকা, স্বপ্ন পূরণ করা আর জীবনের প্রতিটি সুন্দর মুহূর্ত ভাগ করে নেওয়া।
-
-৯ বছর আগে যে গল্পটা শুরু হয়েছিল, আমি চাই সেই গল্পের শেষটা নয়, বরং প্রতিটি নতুন সকাল তোমাকে নিয়েই শুরু হোক।
-
-    </p>
-  </div>
-</section>
-
-<section id="memories">
-  <h2>🌹 Beautiful Memories</h2>
-  <p>Some moments are too special to forget.</p>
-
-  
-
-  
-
-  <p style="margin-top:20px;font-size:14px">
-    Every picture has a story of its own. ❤️
-  </p>
-</section>
-
-<div class="photo-view" id="photoView"
-onclick="closePhoto()">
-  <button onclick="closePhoto()">✕</button>
-  <img id="largePhoto" src="" alt="Memory">
-</div>
-
-<section id="letter">
-  <h2>💌 A Letter For Diba</h2>
-
-  <div class="card">
-    <p>প্রিয় দিবা,</p>
-    <br>
-
-    <p>
-      জানো, কিছু অনুভূতি ভাষায় প্রকাশ করা কঠিন।
-
-      তোমার সঙ্গে কাটানো সুন্দর মুহূর্তগুলো
-      আমার জীবনের স্মৃতির অংশ হয়ে থাকবে।
-
-      <br><br>
-
-      হয়তো সময়ের সঙ্গে অনেক কিছু বদলে যাবে,
-      কিন্তু জীবনের সুন্দর অধ্যায়গুলোকে
-      সম্মান করতে চাই।
-
-      <br><br>
-
-      তোমার জন্য রইল অনেক শুভকামনা।
-    </p>
-
-    <br>
-
-    <p style="text-align:right;color:#ff9db9">
-      — তোমার, Raju ❤️
-    </p>
-  </div>
-
-  <button onclick="openLetter()">
-    Read A Special Message ❤️
-  </button>
-
-  <div class="card letter" id="specialLetter">
-    <h2>একটু মনের কথা</h2>
-    <p>
-      সব গল্পের শেষ একরকম হয় না।
-
-      কিছু গল্প আমাদের অনেক কিছু শেখায়।
-
-      নিজের যত্ন নিও, ভালো থেকো।
-
-      তোমার জীবনে সবসময় সুখ আর শান্তি থাকুক।
-    </p>
-  </div>
-</section>
-
-<section id="words">
-  <h2>🌙 Some Unsaid Words</h2>
-
-  <div class="card">
-    <p>
-      ভালোবাসা মানে শুধু কাউকে পাওয়া নয়।
-
-      কখনো কারও ভালো চাওয়াও ভালোবাসার
-      একটি সুন্দর প্রকাশ।
-
-      <br><br>
-
-      জীবনের প্রতিটি স্মৃতি থাকুক
-      সম্মান আর মমতায়।
-    </p>
-  </div>
-</section>
-
-<footer>
-  <div style="font-size:35px;color:#ff527d">♥️</div>
-  <p>RAJU ❤️ DIBA</p>
-  <p style="font-size:13px">
-    A story written in memories.
-  </p>
-</footer>
-
-<script>
-function showPhoto(img) {
-  document.getElementById("largePhoto").src = img.src;
-  document.getElementById("photoView").style.display = "flex";
-}
-
-function closePhoto() {
-  document.getElementById("photoView").style.display = "none";
-}
-
-function openLetter() {
-  document.getElementById("specialLetter").style.display = "block";
-}
-</script>
-
+  <canvas id="scene"></canvas>
+  <button id="replayBtn" type="button">Replay</button>
+
+  <script>
+    const PERSON_NAME = "SADIA";
+    const IMAGE_SRC = "50020.png";
+
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let W = 0, H = 0, DPR = 1;
+    let stars = [], clouds = [], portraitDots = [], nameDots = [];
+    let pointer = { x: -9999, y: -9999, active: false };
+    let startTime = performance.now();
+    let imgLoaded = false;
+
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = IMAGE_SRC;
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      stars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.85,
+        r: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      clouds = Array.from({ length: 9 }, () => ({
+        x: Math.random() * W,
+        y: H * 0.72 + Math.random() * H * 0.25,
+        rx: 90 + Math.random() * 150,
+        ry: 28 + Math.random() * 40,
+        speed: (Math.random() - 0.5) * 0.22
+      }));
+
+      if (imgLoaded) buildDots();
+    }
+
+    function buildDots() {
+      portraitDots = [];
+      nameDots = [];
+
+      const off = document.createElement("canvas");
+      const octx = off.getContext("2d");
+      const maxW = Math.min(W * 0.78, 430);
+      const maxH = H * 0.54;
+      const aspect = img.width / img.height;
+      let pw = maxW;
+      let ph = pw / aspect;
+      if (ph > maxH) { ph = maxH; pw = ph * aspect; }
+
+      off.width = Math.max(1, Math.floor(pw));
+      off.height = Math.max(1, Math.floor(ph));
+      octx.drawImage(img, 0, 0, off.width, off.height);
+
+      const data = octx.getImageData(0, 0, off.width, off.height).data;
+      const ox = (W - off.width) / 2;
+      const oy = H * 0.08;
+      const gap = W < 520 ? 5 : 6;
+
+      for (let y = 0; y < off.height; y += gap) {
+        for (let x = 0; x < off.width; x += gap) {
+          const i = (y * off.width + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          const brightness = (r + g + b) / 3;
+          if (a > 90 && brightness > 22) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.max(W, H) * (0.45 + Math.random() * 0.65);
+            portraitDots.push({
+              tx: ox + x, ty: oy + y,
+              x: W / 2 + Math.cos(angle) * dist,
+              y: H / 2 + Math.sin(angle) * dist,
+              vx: 0, vy: 0,
+              color: rgb(${r},${g},${b}),
+              radius: gap * 0.34,
+              delay: Math.random() * 1.1,
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      const noff = document.createElement("canvas");
+      const nctx = noff.getContext("2d");
+      const fontSize = Math.min(W * 0.19, 108);
+      noff.width = Math.floor(W * 0.92);
+      noff.height = Math.floor(fontSize * 1.35);
+
+      nctx.fillStyle = "#ffffff";
+      nctx.textAlign = "center";
+      nctx.textBaseline = "middle";
+      nctx.font = 700 ${fontSize}px Georgia, "Times New Roman", serif;
+      nctx.fillText(PERSON_NAME, noff.width / 2, noff.height / 2);
+
+      const ndata = nctx.getImageData(0, 0, noff.width, noff.height).data;
+      const nox = (W - noff.width) / 2;
+      const noy = oy + off.height + Math.max(18, H * 0.04);
+      const ngap = W < 520 ? 5 : 6;
+
+      for (let y = 0; y < noff.height; y += ngap) {
+        for (let x = 0; x < noff.width; x += ngap) {
+          const i = (y * noff.width + x) * 4;
+          if (ndata[i + 3] > 140) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.max(W, H) * (0.35 + Math.random() * 0.55);
+            nameDots.push({
+              tx: nox + x, ty: noy + y,
+              x: W / 2 + Math.cos(angle) * dist,
+              y: H * 0.85 + Math.sin(angle) * dist,
+              vx: 0, vy: 0,
+              radius: ngap * 0.34,
+              delay: Math.random() * 0.9,
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+    }
+
+    function replay() {
+      startTime = performance.now();
+      replayBtn.classList.remove("show");
+      buildDots();
+    }
+
+    replayBtn.addEventListener("click", replay);
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+    window.addEventListener("pointerleave", () => { pointer.active = false; });
+    window.addEventListener("pointerdown", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+
+    img.onload = () => { imgLoaded = true; resize(); startTime = performance.now(); };
+
+    function updateDot(d, elapsed, startAt, isName) {
+      if (elapsed < startAt + d.delay) {
+        d.x += Math.sin(elapsed * 1.4 + d.twinkle) * 0.35;
+        d.y += Math.cos(elapsed * 1.1 + d.twinkle) * 0.35;
+        return 0.35;
+      }
+      const spring = isName ? 0.055 : 0.042;
+      const damping = 0.82;
+      d.vx = (d.vx + (d.tx - d.x) * spring) * damping;
+      d.vy = (d.vy + (d.ty - d.y) * spring) * damping;
+
+      if (pointer.active) {
+        const pdx = d.x - pointer.x, pdy = d.y - pointer.y;
+        const distSq = pdx * pdx + pdy * pdy;
+        if (distSq < 75 * 75 && distSq > 1) {
+          const dist = Math.sqrt(distSq);
+          const force = (75 - dist) / 75;
+          d.vx += (pdx / dist) * force * 3.8;
+          d.vy += (pdy / dist) * force * 3.8;
+        }
+      }
+      d.x += d.vx;
+      d.y += d.vy;
+      return 1;
+    }
+
+    function render(now) {
+      const elapsed = (now - startTime) / 1000;
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of stars) {
+        const alpha = 0.3 + 0.7 * Math.abs(Math.sin(elapsed * 1.8 + s.phase));
+        ctx.fillStyle = rgba(255,255,255,${alpha.toFixed(2)});
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (const d of portraitDots) {
+        ctx.globalAlpha = updateDot(d, elapsed, 0.2, false);
+        ctx.fillStyle = d.color;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (const d of nameDots) {
+        const alpha = updateDot(d, elapsed, 2.8, true);
+        const pulse = 0.78 + 0.22 * Math.sin(elapsed * 3.2 + d.twinkle);
+        ctx.globalAlpha = alpha * pulse;
+        ctx.fillStyle = "#ffe9b8";
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.radius * 1.05, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+
+      for (const c of clouds) {
+        c.x += c.speed;
+        if (c.x < -c.rx) c.x = W + c.rx;
+        if (c.x > W + c.rx) c.x = -c.rx;
+        const grad = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, c.rx);
+        grad.addColorStop(0, "rgba(130, 155, 245, 0.32)");
+        grad.addColorStop(1, "rgba(130, 155, 245, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (elapsed > 5.5) replayBtn.classList.add("show");
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
 </body>
 </html>
