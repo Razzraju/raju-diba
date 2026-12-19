@@ -10,190 +10,218 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 18%, #25347a 0%, #0d1333 68%, #06091a 100%);
+      background: #0b112e;
     }
-    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+    }
+    #note {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      color: rgba(235, 240, 255, 0.78);
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      z-index: 5;
+      pointer-events: none;
+    }
     #replayBtn {
       position: fixed;
       right: 16px;
       bottom: 16px;
       z-index: 10;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(15, 22, 58, 0.65);
-      color: #eef2ff;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(18, 28, 72, 0.8);
+      color: #fff;
       font-size: 13px;
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      transition: opacity 0.5s ease;
     }
-    #replayBtn.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <canvas id="scene"></canvas>
+  <canvas id="c"></canvas>
+  <div id="note">Loading...</div>
   <button id="replayBtn" type="button">Replay</button>
 
   <script>
-    const PERSON_NAME = "SADIA";
-    const IMAGE_SRC = "50020.png";
+    const NAME_TEXT = "SADIA";
+    const PHOTO_FILES = ["50020.png", "50020.jpg", "50020.jpeg", "50020.PNG", "50020.JPG"];
 
-    const canvas = document.getElementById("scene");
+    const canvas = document.getElementById("c");
     const ctx = canvas.getContext("2d");
+    const note = document.getElementById("note");
     const replayBtn = document.getElementById("replayBtn");
 
-    let W = 0, H = 0, DPR = 1;
-    let stars = [], clouds = [], portraitDots = [], nameDots = [];
+    let W = 0, H = 0, dpr = 1;
+    let stars = [];
+    let photoDots = [];
+    let nameDots = [];
     let pointer = { x: -9999, y: -9999, active: false };
-    let startTime = performance.now();
-    let imgLoaded = false;
-
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.src = IMAGE_SRC;
+    let t0 = performance.now();
+    let photoImg = null;
 
     function resize() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
       H = window.innerHeight;
-      canvas.width = Math.floor(W * DPR);
-      canvas.height = Math.floor(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      stars = Array.from({ length: 130 }, () => ({
+      stars = Array.from({ length: 120 }, () => ({
         x: Math.random() * W,
-        y: Math.random() * H * 0.85,
+        y: Math.random() * H,
         r: Math.random() * 1.6 + 0.4,
-        phase: Math.random() * Math.PI * 2
+        p: Math.random() * Math.PI * 2
       }));
 
-      clouds = Array.from({ length: 9 }, () => ({
-        x: Math.random() * W,
-        y: H * 0.72 + Math.random() * H * 0.25,
-        rx: 90 + Math.random() * 150,
-        ry: 28 + Math.random() * 40,
-        speed: (Math.random() - 0.5) * 0.22
-      }));
-
-      if (imgLoaded) buildDots();
+      rebuildAll();
     }
 
-    function buildDots() {
-      portraitDots = [];
+    function makeNameDots(centerY) {
       nameDots = [];
-
+      const fontSize = Math.max(42, Math.min(W * 0.18, 110));
       const off = document.createElement("canvas");
       const octx = off.getContext("2d");
-      const maxW = Math.min(W * 0.78, 430);
-      const maxH = H * 0.54;
-      const aspect = img.width / img.height;
-      let pw = maxW;
-      let ph = pw / aspect;
-      if (ph > maxH) { ph = maxH; pw = ph * aspect; }
+      off.width = Math.max(200, Math.floor(W * 0.9));
+      off.height = Math.max(90, Math.floor(fontSize * 1.35));
 
-      off.width = Math.max(1, Math.floor(pw));
-      off.height = Math.max(1, Math.floor(ph));
-      octx.drawImage(img, 0, 0, off.width, off.height);
+      octx.clearRect(0, 0, off.width, off.height);
+      octx.fillStyle = "#ffffff";
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.font = 700 ${fontSize}px Georgia, serif;
+      octx.fillText(NAME_TEXT, off.width / 2, off.height / 2);
 
       const data = octx.getImageData(0, 0, off.width, off.height).data;
-      const ox = (W - off.width) / 2;
-      const oy = H * 0.08;
       const gap = W < 520 ? 5 : 6;
+      const ox = (W - off.width) / 2;
+      const oy = centerY - off.height / 2;
 
       for (let y = 0; y < off.height; y += gap) {
         for (let x = 0; x < off.width; x += gap) {
-          const i = (y * off.width + x) * 4;
-          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-          const brightness = (r + g + b) / 3;
-          if (a > 90 && brightness > 22) {
-            const angle = Math.random() * Math.PI * 2;
-            const dist = Math.max(W, H) * (0.45 + Math.random() * 0.65);
-            portraitDots.push({
-              tx: ox + x, ty: oy + y,
-              x: W / 2 + Math.cos(angle) * dist,
-              y: H / 2 + Math.sin(angle) * dist,
-              vx: 0, vy: 0,
-              color: rgb(${r},${g},${b}),
-              radius: gap * 0.34,
-              delay: Math.random() * 1.1,
-              twinkle: Math.random() * Math.PI * 2
-            });
-          }
-        }
-      }
-
-      const noff = document.createElement("canvas");
-      const nctx = noff.getContext("2d");
-      const fontSize = Math.min(W * 0.19, 108);
-      noff.width = Math.floor(W * 0.92);
-      noff.height = Math.floor(fontSize * 1.35);
-
-      nctx.fillStyle = "#ffffff";
-      nctx.textAlign = "center";
-      nctx.textBaseline = "middle";
-      nctx.font = 700 ${fontSize}px Georgia, "Times New Roman", serif;
-      nctx.fillText(PERSON_NAME, noff.width / 2, noff.height / 2);
-
-      const ndata = nctx.getImageData(0, 0, noff.width, noff.height).data;
-      const nox = (W - noff.width) / 2;
-      const noy = oy + off.height + Math.max(18, H * 0.04);
-      const ngap = W < 520 ? 5 : 6;
-
-      for (let y = 0; y < noff.height; y += ngap) {
-        for (let x = 0; x < noff.width; x += ngap) {
-          const i = (y * noff.width + x) * 4;
-          if (ndata[i + 3] > 140) {
-            const angle = Math.random() * Math.PI * 2;
-            const dist = Math.max(W, H) * (0.35 + Math.random() * 0.55);
+          if (data[(y * off.width + x) * 4 + 3] > 128) {
+            const ang = Math.random() * Math.PI * 2;
+            const dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
             nameDots.push({
-              tx: nox + x, ty: noy + y,
-              x: W / 2 + Math.cos(angle) * dist,
-              y: H * 0.85 + Math.sin(angle) * dist,
-              vx: 0, vy: 0,
-              radius: ngap * 0.34,
-              delay: Math.random() * 0.9,
-              twinkle: Math.random() * Math.PI * 2
+              tx: ox + x,
+              ty: oy + y,
+              x: W / 2 + Math.cos(ang) * dist,
+              y: H / 2 + Math.sin(ang) * dist,
+              vx: 0,
+              vy: 0,
+              r: gap * 0.36,
+              delay: Math.random() * 0.8,
+              phase: Math.random() * Math.PI * 2,
+              color: "#ffe8b3"
             });
           }
         }
       }
     }
 
-    function replay() {
-      startTime = performance.now();
-      replayBtn.classList.remove("show");
-      buildDots();
+    function makePhotoDots() {
+      photoDots = [];
+      if (!photoImg) return;
+
+      const maxW = Math.min(W * 0.72, 380);
+      const maxH = H * 0.48;
+      const ratio = photoImg.width / photoImg.height || 1;
+      let pw = maxW;
+      let ph = pw / ratio;
+      if (ph > maxH) {
+        ph = maxH;
+        pw = ph * ratio;
+      }
+
+      const off = document.createElement("canvas");
+      const octx = off.getContext("2d");
+      off.width = Math.max(1, Math.floor(pw));
+      off.height = Math.max(1, Math.floor(ph));
+      octx.drawImage(photoImg, 0, 0, off.width, off.height);
+
+      let data;
+      try {
+        data = octx.getImageData(0, 0, off.width, off.height).data;
+      } catch (e) {
+        note.textContent = "Photo blocked by CORS; showing SADIA dots only";
+        return;
+      }
+
+      const gap = W < 520 ? 5 : 6;
+      const ox = (W - off.width) / 2;
+      const oy = H * 0.09;
+
+      for (let y = 0; y < off.height; y += gap) {
+        for (let x = 0; x < off.width; x += gap) {
+          const idx = (y * off.width + x) * 4;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+          if (a > 80 && (r + g + b) / 3 > 18) {
+            const ang = Math.random() * Math.PI * 2;
+            const dist = Math.max(W, H) * (0.45 + Math.random() * 0.7);
+            photoDots.push({
+              tx: ox + x,
+              ty: oy + y,
+              x: W / 2 + Math.cos(ang) * dist,
+              y: H / 2 + Math.sin(ang) * dist,
+              vx: 0,
+              vy: 0,
+              r: gap * 0.36,
+              delay: Math.random() * 1.1,
+              phase: Math.random() * Math.PI * 2,
+              color: rgb(${r},${g},${b})
+            });
+          }
+        }
+      }
     }
 
-    replayBtn.addEventListener("click", replay);
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
-    window.addEventListener("pointerleave", () => { pointer.active = false; });
-    window.addEventListener("pointerdown", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+    function rebuildAll() {
+      makePhotoDots();
+      const nameY = photoDots.length > 0 ? H * 0.74 : H * 0.5;
+      makeNameDots(nameY);
+    }
 
-    img.onload = () => { imgLoaded = true; resize(); startTime = performance.now(); };
-
-    function updateDot(d, elapsed, startAt, isName) {
-      if (elapsed < startAt + d.delay) {
-        d.x += Math.sin(elapsed * 1.4 + d.twinkle) * 0.35;
-        d.y += Math.cos(elapsed * 1.1 + d.twinkle) * 0.35;
-        return 0.35;
+    function loadPhoto(i = 0) {
+      if (i >= PHOTO_FILES.length) {
+        note.textContent = "50020.png not found in repo — showing SADIA particle name";
+        rebuildAll();
+        return;
       }
-      const spring = isName ? 0.055 : 0.042;
-      const damping = 0.82;
-      d.vx = (d.vx + (d.tx - d.x) * spring) * damping;
-      d.vy = (d.vy + (d.ty - d.y) * spring) * damping;
+      const im = new Image();
+      im.onload = () => {
+        photoImg = im;
+        note.textContent = "Loaded " + PHOTO_FILES[i];
+        t0 = performance.now();
+        rebuildAll();
+      };
+      im.onerror = () => loadPhoto(i + 1);
+      im.src = PHOTO_FILES[i] + "?t=" + Date.now();
+    }
+
+    function stepDot(d, elapsed, startSec) {
+      if (elapsed < startSec + d.delay) {
+        d.x += Math.sin(elapsed * 2 + d.phase) * 0.5;
+        d.y += Math.cos(elapsed * 1.7 + d.phase) * 0.5;
+        return 0.45;
+      }
+      d.vx = (d.vx + (d.tx - d.x) * 0.05) * 0.82;
+      d.vy = (d.vy + (d.ty - d.y) * 0.05) * 0.82;
 
       if (pointer.active) {
-        const pdx = d.x - pointer.x, pdy = d.y - pointer.y;
-        const distSq = pdx * pdx + pdy * pdy;
-        if (distSq < 75 * 75 && distSq > 1) {
-          const dist = Math.sqrt(distSq);
-          const force = (75 - dist) / 75;
-          d.vx += (pdx / dist) * force * 3.8;
-          d.vy += (pdy / dist) * force * 3.8;
+        const dx = d.x - pointer.x;
+        const dy = d.y - pointer.y;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 < 6400 && dist2 > 1) {
+          const dist = Math.sqrt(dist2);
+          const f = (80 - dist) / 80;
+          d.vx += (dx / dist) * f * 4;
+          d.vy += (dy / dist) * f * 4;
         }
       }
       d.x += d.vx;
@@ -201,48 +229,58 @@
       return 1;
     }
 
-    function render(now) {
-      const elapsed = (now - startTime) / 1000;
-      ctx.clearRect(0, 0, W, H);
+    function draw(now) {
+      const elapsed = (now - t0) / 1000;
+
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.2, 20, W * 0.5, H * 0.5, Math.max(W, H));
+      bg.addColorStop(0, "#273884");
+      bg.addColorStop(0.65, "#0d1438");
+      bg.addColorStop(1, "#050817");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
 
       for (const s of stars) {
-        const alpha = 0.3 + 0.7 * Math.abs(Math.sin(elapsed * 1.8 + s.phase));
-        ctx.fillStyle = rgba(255,255,255,${alpha.toFixed(2)});
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        const a = 0.25 + 0.75 * Math.abs(Math.sin(elapsed * 2 + s.p));
+        ctx.fillStyle = rgba(255,255,255,${a.toFixed(2)});
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      for (const d of portraitDots) {
-        ctx.globalAlpha = updateDot(d, elapsed, 0.2, false);
+      for (const d of photoDots) {
+        ctx.globalAlpha = stepDot(d, elapsed, 0.2);
         ctx.fillStyle = d.color;
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
+      const nameStart = photoDots.length > 0 ? 2.2 : 0.2;
       for (const d of nameDots) {
-        const alpha = updateDot(d, elapsed, 2.8, true);
-        const pulse = 0.78 + 0.22 * Math.sin(elapsed * 3.2 + d.twinkle);
-        ctx.globalAlpha = alpha * pulse;
-        ctx.fillStyle = "#ffe9b8";
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.radius * 1.05, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = stepDot(d, elapsed, nameStart);
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.globalAlpha = 1;
-
-      for (const c of clouds) {
-        c.x += c.speed;
-        if (c.x < -c.rx) c.x = W + c.rx;
-        if (c.x > W + c.rx) c.x = -c.rx;
-        const grad = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, c.rx);
-        grad.addColorStop(0, "rgba(130, 155, 245, 0.32)");
-        grad.addColorStop(1, "rgba(130, 155, 245, 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
-      }
-
-      if (elapsed > 5.5) replayBtn.classList.add("show");
-      requestAnimationFrame(render);
+      requestAnimationFrame(draw);
     }
 
-    requestAnimationFrame(render);
+    replayBtn.addEventListener("click", () => {
+      t0 = performance.now();
+      rebuildAll();
+    });
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+    window.addEventListener("pointerleave", () => { pointer.active = false; });
+    window.addEventListener("pointerdown", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+
+    resize();
+    loadPhoto(0);
+    requestAnimationFrame(draw);
   </script>
 </body>
 </html>
+    
